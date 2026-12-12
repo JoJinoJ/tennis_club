@@ -1,0 +1,1 @@
+window.TC_VAPID_PUBLIC_KEY = 'BCICjypTeGM3MIuNwIV7PLcdtzlVPknPtS-8nQgZYFxLg479VW2RWBWZTs7jlh9u2Wj0LlU866Sop0J0UAqaylM'; // Insert public VAPID key only.
