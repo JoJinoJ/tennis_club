@@ -1,0 +1,70 @@
+[
+  {
+    "name": "sports-eight-players-pair-opposite-ranks",
+    "status": "PASS"
+  },
+  {
+    "name": "existing-confirmed-pairs-preserved",
+    "status": "PASS"
+  },
+  {
+    "name": "sports-six-players-no-power-of-two-required",
+    "status": "PASS"
+  },
+  {
+    "name": "odd-pool-leaves-middle-ranked-player-unpaired",
+    "status": "PASS"
+  },
+  {
+    "name": "missing-ntrp-refuses-atomically",
+    "status": "PASS"
+  },
+  {
+    "name": "confirmed-pairs-and-both-sides-of-pending-requests-preserved",
+    "status": "PASS"
+  },
+  {
+    "name": "nothing-to-pair-does-not-require-ntrp",
+    "status": "PASS"
+  },
+  {
+    "name": "non-owner-cannot-regenerate-pairs",
+    "status": "PASS"
+  },
+  {
+    "name": "closing-and-drawing-preserve-balanced-confirmed-pairs",
+    "status": "PASS"
+  },
+  {
+    "name": "equal-levels-randomize-without-duplicates",
+    "status": "PASS"
+  },
+  {
+    "name": "ordinary-tournament-auto-start-balances-doubles",
+    "status": "PASS"
+  },
+  {
+    "name": "manual-pairs-and-seeding-unchanged-without-ntrp",
+    "status": "PASS"
+  },
+  {
+    "name": "singles-draw-unchanged-without-ntrp",
+    "status": "PASS"
+  },
+  {
+    "name": "ordinary-missing-level-leaves-no-partial-teams",
+    "status": "PASS"
+  },
+  {
+    "name": "internal-helper-not-callable-by-clients",
+    "status": "PASS"
+  },
+  {
+    "name": "started-tournament-cannot-reform-pairs",
+    "status": "PASS"
+  },
+  {
+    "name": "migration-repeat-does-not-reform-existing-teams",
+    "status": "PASS"
+  }
+]
