@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.jojinoj.tennisclub",
+  "appName": "Tennis Club",
+  "webDir": "www",
+  "server": { "hostname": "localhost", "androidScheme": "https" },
+  "android": { "allowMixedContent": false },
+  "plugins": { "SystemBars": { "insetsHandling": "native" } }
+}
