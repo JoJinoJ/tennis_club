@@ -20,7 +20,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   };
   document.body.append(banner);connectivity();
   window.addEventListener('online',connectivity);window.addEventListener('offline',connectivity);
-  App.addListener('backButton',()=>{
+  App.addListener('backButton',async()=>{
+    if(await window.TennisUI?.goBack())return;
+    const setupBack=document.getElementById('ntrpTopBack');if(setupBack){setupBack.click();return;}
     const dialog=document.querySelector('dialog[open]');
     if(dialog){dialog.close();return;}
     App.minimizeApp();

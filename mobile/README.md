@@ -1,4 +1,4 @@
-# Tennis Club — Android 0.10.17 con notifiche Firebase
+# Tennis Club — Android 0.10.18 con notifiche Firebase
 
 Questa cartella prepara un'app Android a partire dall'index.html del sito.
 Il sito pubblico rimane invariato. Si usano gli stessi account, tornei e risultati Supabase:
@@ -82,7 +82,7 @@ in una cartella temporanea. Copia il contenuto della nuova cartella `mobile` nel
 `mobile` esistente, sostituendo i file. Conserva la cartella `android` già presente e il tuo
 `google-services.json`. Poi esegui `npm ci` e `npm run android:open` dalla stessa cartella di lavoro.
 Premi Run sullo stesso emulatore: l'app viene aggiornata mantenendo i dati locali.
-Il sito pubblico rimane alla propria versione; l'app Android mostra 0.10.17.
+Il sito pubblico rimane alla propria versione; l'app Android mostra 0.10.18.
 
 ## Configurazione dell'invio automatico (una sola volta)
 
@@ -150,3 +150,16 @@ Aggiorna insieme index.html principale e i file mobile: il build ora verifica ch
 corrispondano e segnala una copia incompleta. Nessuna nuova migrazione SQL è necessaria.
 Test UI: dalla cartella tests esegui `node --test *.test.cjs` dopo `npm ci`.
 Verificati caricamenti simultanei, dati inizialmente vecchi, errori parziali e cambio account.
+
+## Pulsante Indietro (0.10.18)
+
+Ogni finestra di dialogo presenta il pulsante ← 뒤로 in alto a sinistra.
+È presente anche nelle pagine di creazione e dettaglio dei tornei e nella configurazione NTRP.
+Si usano le azioni di ritorno della schermata: risultati → partita, partita → tabellone,
+partner → partecipanti, impostazioni della categoria → evento. I passaggi di creazione
+conservano i valori; uscendo da un modulo modificato viene chiesto se scartare i dati non salvati.
+Il tasto Indietro di Android usa la stessa navigazione. Dalla home mette l'app in secondo piano.
+L'aggiornamento comprende anche la correzione di 알림 della versione 0.10.17.
+Nessuna nuova migrazione SQL. Aggiorna index.html principale e mobile insieme,
+conservando mobile/android e google-services.json, poi esegui npm ci e npm run android:open.
+Test della navigazione: `node --test navigation.test.cjs` dalla cartella tests.
