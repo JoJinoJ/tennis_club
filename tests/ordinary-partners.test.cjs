@@ -59,7 +59,7 @@ test('pending requests prevent start and accepted partners begin adjacent in the
 });
 test('partner notification opens the request screen',async()=>{
  const f=fixture();let opened=false,read=false;
- Object.assign(f.ctx,{notificationItems:[{key:'test',title:'Partner',detail:'Request',t:f.t,partner:true}],notificationReads:new Set(),markNotifications:async()=>{read=true;},standardPartners:async t=>{opened=t.id==='t';}});
+ Object.assign(f.ctx,{notificationLoad:null,notificationError:'',expectedUserId:'a',notificationItems:[{key:'test',title:'Partner',detail:'Request',t:f.t,partner:true}],notificationReads:new Set(),markNotifications:async()=>{read=true;},standardPartners:async t=>{opened=t.id==='t';}});
  const fn=html.slice(html.indexOf('function showNotifications(){'),html.indexOf('\nbell.onclick='));
  vm.runInContext(fn,f.ctx);f.ctx.showNotifications();
  const button=f.d.querySelector('#notificationList button');await button.onclick({currentTarget:button});assert(read&&opened);

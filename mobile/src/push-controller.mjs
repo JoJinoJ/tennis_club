@@ -59,7 +59,9 @@ export function createPushController(plugin,storage,newId=()=>crypto.randomUUID(
  };
  const resume=()=>serial(async()=>{
   const c=account;
-  if(!c||blocked||storage.getItem(consentKey)!==c.userId)return;
+  if(!c||blocked)return;
+  await c.onResume?.();current(c);
+  if(storage.getItem(consentKey)!==c.userId)return;
   const permission=await plugin.checkPermissions();current(c);
   if(permission.receive==='granted')await register(c);
   else{await c.rpc('push_native_unregister_v01015',{p_device_id:deviceId});storage.removeItem(consentKey);}

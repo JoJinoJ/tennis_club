@@ -56,3 +56,10 @@ test('returning users refresh granted registration without another permission pr
  assert.equal(f.writes[0].name,'push_native_register_v01015');assert(!f.calls.includes('permission'));
  f.state.permission='denied';await f.controller.resume();assert.equal(f.writes.at(-1).name,'push_native_unregister_v01015');assert.equal(f.storage.getItem('tc.nativePushUser'),null);
 });
+
+test('resuming refreshes the inbox even when push registration is not enabled',async()=>{
+ const f=fixture();let refreshes=0;
+ f.controller.bind({...f.account('A'),onResume:async()=>{refreshes++;}});await f.controller.flush();
+ const before=refreshes;await f.controller.resume();assert.equal(refreshes,before+1);assert(!f.calls.includes('register'));
+ f.controller.clearAccount();await f.controller.resume();assert.equal(refreshes,before+1);
+});

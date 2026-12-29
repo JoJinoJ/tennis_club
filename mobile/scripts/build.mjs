@@ -9,7 +9,7 @@ const output=path.join(root,'www');
 let html=await readFile(path.join(repo,'index.html'),'utf8');
 const appVersion=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;
 const sourceVersion=html.match(/<title>Tennis Club ([\d.]+)/)?.[1];
-if(sourceVersion)html=html.replaceAll(sourceVersion,appVersion);
+if(sourceVersion!==appVersion)throw new Error('Aggiorna anche index.html nella cartella principale: versione HTML '+sourceVersion+', versione app '+appVersion+'.');
 const replace=(before,after,count=1)=>{
   if(html.split(before).length-1!==count)throw new Error('Il sito è cambiato: aggiornare l’adattatore Android prima di compilare. Testo: '+before);
   html=html.replaceAll(before,after);
@@ -21,7 +21,7 @@ replace('const redirectTo=location.origin+location.pathname;',"const redirectTo=
 replace("fetch(base+'/events/'","window.TennisNative.calendarFetch(base+'/events/'");
 replace('async function disableDevicePush(){','async function disableDevicePush(){if(window.Capacitor?.isNativePlatform())return window.TennisNative.disablePush();');
 replace('expectedUserId=null;notificationItems=[];','expectedUserId=null;window.TennisNative.clearPushAccount();notificationItems=[];');
-replace('enterHome(name,user.email);await loadNext();',`enterHome(name,user.email);await loadNext();window.TennisNative.bindPush({userId:user.id,rpc,onReceived:async()=>{await loadNotifications();notify('새 알림이 있습니다.');},onOpen:async()=>{await loadNotifications();showNotifications();}});`);
+replace('enterHome(name,user.email);await loadNext();',`enterHome(name,user.email);await loadNext();window.TennisNative.bindPush({userId:user.id,rpc,onReceived:async()=>{await loadNotifications({fresh:true});if(expectedUserId===user.id)notify('새 알림이 있습니다.');},onOpen:async()=>{await loadNotifications({fresh:true});if(expectedUserId===user.id)showNotifications();},onResume:()=>loadNotifications({fresh:true})});`);
 const pushStart=html.indexOf("$('pushSetup').onclick=async()=>{");
 const pushEnd=html.indexOf(";$('readAll').onclick",pushStart);
 if(pushStart<0||pushEnd<pushStart)throw Error('Pannello notifiche non trovato');

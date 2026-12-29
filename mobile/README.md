@@ -1,4 +1,4 @@
-# Tennis Club — Android 0.10.16 con notifiche Firebase
+# Tennis Club — Android 0.10.17 con notifiche Firebase
 
 Questa cartella prepara un'app Android a partire dall'index.html del sito.
 Il sito pubblico rimane invariato. Si usano gli stessi account, tornei e risultati Supabase:
@@ -82,7 +82,7 @@ in una cartella temporanea. Copia il contenuto della nuova cartella `mobile` nel
 `mobile` esistente, sostituendo i file. Conserva la cartella `android` già presente e il tuo
 `google-services.json`. Poi esegui `npm ci` e `npm run android:open` dalla stessa cartella di lavoro.
 Premi Run sullo stesso emulatore: l'app viene aggiornata mantenendo i dati locali.
-Il sito pubblico rimane alla propria versione; l'app Android mostra 0.10.16.
+Il sito pubblico rimane alla propria versione; l'app Android mostra 0.10.17.
 
 ## Configurazione dell'invio automatico (una sola volta)
 
@@ -135,3 +135,18 @@ Esegui poi `npm ci` e `npm run android:open` dalla cartella mobile, quindi Run i
 La migrazione è già stata applicata al progetto collegato; non serve rieseguirla.
 Test UI: dalla cartella `tests`, `npm ci` e `node --test ordinary-partners.test.cjs`.
 Test database: `tests/ordinary-partners.sql` (tutti i dati di prova sono annullati).
+
+## Aggiornamento elenco notifiche (0.10.17)
+
+L'apertura di 알림 attende un caricamento già in corso; una notifica push richiede poi una
+lettura aggiornata. L'elenco aperto si aggiorna automaticamente e include un pulsante 새로고침.
+Le richieste partner vengono mostrate anche quando il torneo non è ancora nella lista locale;
+un errore relativo a un altro torneo non blocca le richieste partner.
+Le notifiche lette restano visibili con la scritta 읽음; quelle nuove hanno 새 알림.
+L'apertura dell'elenco non le segna come lette. Gli errori mostrano un messaggio di aggiornamento
+incompleto invece di dichiarare che non esistono notifiche. Tornando nell'app si aggiorna l'elenco.
+
+Aggiorna insieme index.html principale e i file mobile: il build ora verifica che le versioni
+corrispondano e segnala una copia incompleta. Nessuna nuova migrazione SQL è necessaria.
+Test UI: dalla cartella tests esegui `node --test *.test.cjs` dopo `npm ci`.
+Verificati caricamenti simultanei, dati inizialmente vecchi, errori parziali e cambio account.
