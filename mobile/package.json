@@ -1,6 +1,6 @@
 {
   "name": "tennis-club-android",
-  "version": "0.10.14",
+  "version": "0.10.15",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,6 +16,7 @@
     "@capacitor/android": "9.2.1",
     "@capacitor/app": "9.0.3",
     "@capacitor/core": "9.2.1",
+    "@capacitor/push-notifications": "9.0.3",
     "@supabase/supabase-js": "2.49.4"
   },
   "devDependencies": {

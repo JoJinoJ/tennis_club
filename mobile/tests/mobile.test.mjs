@@ -40,7 +40,10 @@ test('native build bundles the client and retains public invitation and recovery
   assert(!html.includes('new URL(location.href)'));
   assert.equal(html.split("new URL('https://jojinoj.github.io/tennis_club/')").length-1,2);
   assert(html.includes("const redirectTo='https://jojinoj.github.io/tennis_club/';"));
-  assert(html.includes("$('pushSetup').hidden=true"));
+  assert(html.includes('window.TennisNative.enablePush()'));
+  assert(html.includes('window.TennisNative.disablePush()'));
+  assert(html.includes('window.TennisNative.bindPush('));
+  assert(html.includes('window.TennisNative.clearPushAccount()'));
   assert(!original.includes("$('pushSetup').hidden=true"));
   for(const [,script] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g))if(script.trim())new vm.Script(script);
   new vm.Script(await readFile(new URL('../www/native.js',import.meta.url),'utf8'));
@@ -53,4 +56,6 @@ test('Android loads bundled assets without a remote webview or cleartext access'
   const manifest=await readFile(new URL('../android/app/src/main/AndroidManifest.xml',import.meta.url),'utf8');
   assert(manifest.includes('android:allowBackup="false"'));
   assert(manifest.includes('android:icon="@drawable/tennis_icon"'));
+  assert(manifest.includes('firebase_messaging_auto_init_enabled'));
+  assert(manifest.includes('@drawable/ic_stat_tennis'));
 });

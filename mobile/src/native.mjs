@@ -1,8 +1,14 @@
 import {CapacitorHttp} from '@capacitor/core';
 import {App} from '@capacitor/app';
+import {PushNotifications} from '@capacitor/push-notifications';
 import {makeCalendarFetch} from './calendar-http.mjs';
+import {createPushController} from './push-controller.mjs';
 
-window.TennisNative={calendarFetch:makeCalendarFetch(options=>CapacitorHttp.request(options))};
+const push=createPushController(PushNotifications,localStorage);
+window.TennisNative={calendarFetch:makeCalendarFetch(options=>CapacitorHttp.request(options)),
+ bindPush:context=>push.bind(context),enablePush:()=>push.enable(),disablePush:()=>push.disable(),
+ clearPushAccount:()=>push.clearAccount(),testPush:()=>push.test()};
+App.addListener('resume',()=>push.resume().catch(()=>{})).catch(()=>{});
 document.addEventListener('DOMContentLoaded',()=>{
   const banner=document.createElement('div');
   banner.setAttribute('role','status');
