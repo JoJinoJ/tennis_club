@@ -1,4 +1,4 @@
-# Tennis Club — Android 0.10.15 con notifiche Firebase
+# Tennis Club — Android 0.10.16 con notifiche Firebase
 
 Questa cartella prepara un'app Android a partire dall'index.html del sito.
 Il sito pubblico rimane invariato. Si usano gli stessi account, tornei e risultati Supabase:
@@ -82,7 +82,7 @@ in una cartella temporanea. Copia il contenuto della nuova cartella `mobile` nel
 `mobile` esistente, sostituendo i file. Conserva la cartella `android` già presente e il tuo
 `google-services.json`. Poi esegui `npm ci` e `npm run android:open` dalla stessa cartella di lavoro.
 Premi Run sullo stesso emulatore: l'app viene aggiornata mantenendo i dati locali.
-Il sito pubblico rimane alla propria versione; l'app Android mostra 0.10.15.
+Il sito pubblico rimane alla propria versione; l'app Android mostra 0.10.16.
 
 ## Configurazione dell'invio automatico (una sola volta)
 
@@ -118,3 +118,20 @@ Le consegne Android hanno lease, retry con attesa progressiva (massimo 5 tentati
 deduplicazione e rimozione dei token solo per un errore FCM esplicito UNREGISTERED.
 Sono stati verificati cambio account, permesso negato e revocato, logout durante registrazione,
 rotazione del token e assenza di credenziali server. La ricezione reale va collaudata sul dispositivo.
+
+## Richiesta partner nei tornei normali (0.10.16)
+
+Nei 일반대회 di doppio, apri i dettagli oppure 참가선수 → 파트너 요청 · 복식조.
+Entrambi devono essere iscritti. Una richiesta alla volta per giocatore; il destinatario può
+accettare o rifiutare, il mittente può annullare. Entrambi possono sciogliere una coppia accettata
+finché le iscrizioni sono aperte. Le richieste producono notifiche in-app e push sui dispositivi registrati.
+Le coppie accettate sono conservate dall'abbinamento automatico NTRP e dalla configurazione manuale.
+Prima dell'avvio devono essere risolte le richieste pendenti. Dopo l'avvio la funzione è bloccata.
+Uscendo dal torneo durante le iscrizioni, le richieste e la coppia vengono sciolte.
+
+Per questo aggiornamento copia anche il nuovo `index.html` nella cartella principale del progetto,
+oltre ai file `mobile`. Conserva `mobile/android` e `mobile/google-services.json`.
+Esegui poi `npm ci` e `npm run android:open` dalla cartella mobile, quindi Run in Android Studio.
+La migrazione è già stata applicata al progetto collegato; non serve rieseguirla.
+Test UI: dalla cartella `tests`, `npm ci` e `node --test ordinary-partners.test.cjs`.
+Test database: `tests/ordinary-partners.sql` (tutti i dati di prova sono annullati).
