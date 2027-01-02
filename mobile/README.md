@@ -1,4 +1,4 @@
-# Tennis Club — Android 0.10.18 con notifiche Firebase
+# Tennis Club — Android 0.10.19 con notifiche Firebase
 
 Questa cartella prepara un'app Android a partire dall'index.html del sito.
 Il sito pubblico rimane invariato. Si usano gli stessi account, tornei e risultati Supabase:
@@ -82,7 +82,7 @@ in una cartella temporanea. Copia il contenuto della nuova cartella `mobile` nel
 `mobile` esistente, sostituendo i file. Conserva la cartella `android` già presente e il tuo
 `google-services.json`. Poi esegui `npm ci` e `npm run android:open` dalla stessa cartella di lavoro.
 Premi Run sullo stesso emulatore: l'app viene aggiornata mantenendo i dati locali.
-Il sito pubblico rimane alla propria versione; l'app Android mostra 0.10.18.
+Il sito pubblico rimane alla propria versione; l'app Android mostra 0.10.19.
 
 ## Configurazione dell'invio automatico (una sola volta)
 
@@ -163,3 +163,19 @@ L'aggiornamento comprende anche la correzione di 알림 della versione 0.10.17.
 Nessuna nuova migrazione SQL. Aggiorna index.html principale e mobile insieme,
 conservando mobile/android e google-services.json, poi esegui npm ci e npm run android:open.
 Test della navigazione: `node --test navigation.test.cjs` dalla cartella tests.
+
+
+## Pulsanti Aggiorna uniformi (0.10.19)
+
+Tutte le sei varianti di 새로고침 usano lo stesso pulsante compatto con icona:
+elenco tornei (ricerca, personali e storico), dettagli torneo, tabelloni,
+partner, dettaglio 체육대회 e notifiche. Le azioni sono nelle barre superiori
+dei rispettivi contenuti. Durante la richiesta compare lo stato di caricamento;
+un secondo clic non avvia una richiesta duplicata. In caso di errore il pulsante
+torna utilizzabile. Restano inclusi Indietro e le correzioni delle notifiche.
+
+Non serve una migrazione SQL. Per Android aggiornare index.html alla radice e
+i file mobile, conservando mobile/android e mobile/google-services.json; poi
+eseguire npm ci e npm run android:open dalla cartella mobile, quindi Run.
+
+Verifica: node --test tests/*.test.cjs dalla radice e npm test --prefix mobile.
